@@ -1,4 +1,4 @@
-<span class="hljs-keyword">import</span> lists <span class="hljs-keyword">as</span> L
+<span class="hljs-keyword">import</span> <span class="hljs-title">lists</span> <span class="hljs-keyword">as</span> L
 
 <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">foo</span><span class="hljs-params">(<span class="hljs-variable">n</span>)</span></span>:
   <span class="hljs-keyword">ask</span>:

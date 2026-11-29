@@ -1,4 +1,4 @@
-<span class="hljs-keyword">include</span> string-dict
+<span class="hljs-keyword">include</span> <span class="hljs-title">string-dict</span>
 
 d1 <span class="hljs-operator">=</span> [<span class="hljs-built_in">string-dict</span>: <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-number">2</span>]
 d2 <span class="hljs-operator">=</span> [<span class="hljs-built_in">mutable-string-dict</span>: <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-number">2</span>]

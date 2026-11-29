@@ -145,6 +145,27 @@ export default function (hljs: HLJSApi): Language {
       NUMBERS,
       BUILTIN_LISTS,
       {
+        match: [/(?<![a-zA-Z0-9$_-])include(?:\s+from)?(?![a-zA-Z0-9$_-])/, /\s+/, new RegExp(IDENT_RE)],
+        scope: { 1: "keyword", 3: "title" },
+        relevance: 0
+      },
+      {
+        begin: /(?<![a-zA-Z0-9$_-])import(?![a-zA-Z0-9$_-])/,
+        beginScope: "keyword",
+        end: /$/,
+        keywords: { $pattern: IDENT_RE, keyword: ["as", "from"] },
+        relevance: 0,
+        contains: [
+          BLOCK_COMMENT, COMMENT, STRINGS,
+          {
+            match: [/(?<![a-zA-Z0-9$_-])from(?![a-zA-Z0-9$_-])/, /\s+/, new RegExp(IDENT_RE)],
+            scope: { 1: "keyword", 3: "title" },
+            relevance: 0
+          },
+          { className: "title", match: new RegExp(`${IDENT_RE}(?=\\s*(?:as\\b|\\())`), relevance: 0 }
+        ]
+      },
+      {
         begin: /(?<![a-zA-Z0-9$_-])cases(?=\s*\()/,
         beginScope: "keyword",
         end: /\)/,

@@ -1,4 +1,4 @@
-<span class="hljs-keyword">include</span> tables
+<span class="hljs-keyword">include</span> <span class="hljs-title">tables</span>
 
 my-table <span class="hljs-operator">=</span> <span class="hljs-keyword">table</span>: name <span class="hljs-operator">::</span> String, age <span class="hljs-operator">::</span> Number, active <span class="hljs-operator">::</span> Boolean
   <span class="hljs-keyword">row</span>: <span class="hljs-string">&quot;Alice&quot;</span>, <span class="hljs-number">20</span>, <span class="hljs-literal">true</span>

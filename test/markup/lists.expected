@@ -1,4 +1,4 @@
-<span class="hljs-keyword">include</span> string-dict
+<span class="hljs-keyword">include</span> <span class="hljs-title">string-dict</span>
 
 l1 <span class="hljs-operator">=</span> <span class="hljs-literal">empty</span>
 l2 <span class="hljs-operator">=</span> [<span class="hljs-built_in">list</span>: <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]

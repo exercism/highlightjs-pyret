@@ -3,3 +3,8 @@ include string-dict
 import lists as L
 provide-types *
 provide: * end
+
+include file("helpers.arr")
+import file("helpers.arr") as Helpers
+import map, fold from lists
+include from L: map, fold end
