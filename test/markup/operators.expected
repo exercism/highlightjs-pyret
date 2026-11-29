@@ -9,3 +9,5 @@ b1 <span class="hljs-keyword">is-not%</span>(equal-always) b2
 b1 <span class="hljs-keyword">is%</span>(equal-now) b2
 b2<span class="hljs-operator">!</span>{<span class="hljs-attr">x</span> : <span class="hljs-number">2</span>}
 <span class="hljs-title function_">num-acos</span>(<span class="hljs-number">-1</span>) <span class="hljs-keyword">is%</span>(roughly-equal) <span class="hljs-number">~3.14159</span>
+
+values <span class="hljs-operator">^</span> <span class="hljs-title function_">map</span>(double, _) <span class="hljs-operator">^</span> _.<span class="hljs-title function_">reverse</span>()

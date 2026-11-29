@@ -235,7 +235,7 @@ export default function (hljs: HLJSApi): Language {
       CALL,
       {
         className: "operator",
-        match: /=>|->|::|:=|==|<>|>=|<=|[+*\/<>=!%]|(?<=\s)-(?=\s)/
+        match: /=>|->|::|:=|==|<>|>=|<=|[+*\/<>=!%^]|(?<=\s)-(?=\s)/
       }
     ]
   };
