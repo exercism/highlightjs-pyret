@@ -2,19 +2,19 @@
   <span class="hljs-keyword">if</span> n <span class="hljs-operator">==</span> <span class="hljs-number">0</span>:
     <span class="hljs-number">1</span>
   <span class="hljs-keyword">else</span>:
-    n <span class="hljs-operator">*</span> fact(n <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+    n <span class="hljs-operator">*</span> <span class="hljs-title function_">fact</span>(n <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">where</span>:
-  fact(<span class="hljs-number">0</span>) <span class="hljs-keyword">is</span> <span class="hljs-number">1</span>
-  fact(<span class="hljs-number">1</span>) <span class="hljs-keyword">is</span> <span class="hljs-number">1</span>
-  fact(<span class="hljs-number">5</span>) <span class="hljs-keyword">is</span> <span class="hljs-number">120</span>
+  <span class="hljs-title function_">fact</span>(<span class="hljs-number">0</span>) <span class="hljs-keyword">is</span> <span class="hljs-number">1</span>
+  <span class="hljs-title function_">fact</span>(<span class="hljs-number">1</span>) <span class="hljs-keyword">is</span> <span class="hljs-number">1</span>
+  <span class="hljs-title function_">fact</span>(<span class="hljs-number">5</span>) <span class="hljs-keyword">is</span> <span class="hljs-number">120</span>
 <span class="hljs-keyword">end</span>
 
 <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">map</span><span class="hljs-type">&lt;A, B&gt;</span><span class="hljs-params">(<span class="hljs-variable">f</span> :: <span class="hljs-type">(A -&gt; B)</span>, <span class="hljs-variable">lst</span> :: <span class="hljs-type">List&lt;A&gt;</span>)</span> -&gt; <span class="hljs-type">List&lt;B&gt;</span></span>:
   doc: <span class="hljs-string">&quot;Map a function over a list&quot;</span>
   <span class="hljs-keyword">cases</span>(List) lst:
     | <span class="hljs-literal">empty</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-literal">empty</span>
-    | link(fst, rst) <span class="hljs-operator">=&gt;</span> link(f(fst), map(f, rst))
+    | <span class="hljs-title function_">link</span>(fst, rst) <span class="hljs-operator">=&gt;</span> <span class="hljs-title function_">link</span>(<span class="hljs-title function_">f</span>(fst), <span class="hljs-title function_">map</span>(f, rst))
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 

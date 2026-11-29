@@ -1,0 +1,11 @@
+self-test = myself
+self$copy = self_copy
+x-self = 1
+fun-helper(1)
+lam-helper(1)
+method-helper(1)
+data-helper(1)
+f (x)
+"self tree-node(1) cases(Option) buffer<Number>(1) { field: 1 }"
+# self tree-node(1)
+#| self tree-node(1) |#

@@ -111,6 +111,24 @@ export default function (hljs: HLJSApi): Language {
     ]
   };
 
+  const CALL: Mode = {
+    variants: [
+      { className: "title.function", match: new RegExp(`(?<![a-zA-Z0-9$_-])${IDENT_RE}(?=\\()`) },
+      {
+        begin: new RegExp(`(?<![a-zA-Z0-9$_-])${IDENT_RE}(?=<)`),
+        beginScope: "title.function",
+        end: /(?=\()/,
+        contains: [hljs.inherit(TYPE_PARAM, { endsParent: true })]
+      }
+    ],
+    relevance: 0,
+    "on:begin": (match, response) => {
+      if (KEYWORDS.includes(match[0]) || LITERAL_KEYWORDS.includes(match[0])) {
+        response.ignoreMatch();
+      }
+    }
+  };
+
   return {
     name: "Pyret",
     aliases: ["arr"],
@@ -132,7 +150,8 @@ export default function (hljs: HLJSApi): Language {
       },
       {
         className: "function",
-        beginKeywords: "fun method lam", end: /:/,
+        begin: /(?<![a-zA-Z0-9$_-])(?:fun|method|lam)(?![a-zA-Z0-9$_-])/,
+        beginScope: "keyword", end: /:/,
         excludeEnd: true,
         contains: [
           hljs.inherit(hljs.TITLE_MODE, {
@@ -145,7 +164,8 @@ export default function (hljs: HLJSApi): Language {
       },
       {
         className: "class",
-        beginKeywords: "data", end: /:/,
+        begin: /(?<![a-zA-Z0-9$_-])data(?![a-zA-Z0-9$_-])/,
+        beginScope: "keyword", end: /:/,
         excludeEnd: true,
         contains: [
           hljs.inherit(hljs.TITLE_MODE, {
@@ -155,6 +175,7 @@ export default function (hljs: HLJSApi): Language {
         ]
       },
       SELF,
+      CALL,
       {
         className: "operator",
         match: /=>|->|::|:=|==|<>|>=|<=|[+*\/<>=!%]|(?<=\s)-(?=\s)/
