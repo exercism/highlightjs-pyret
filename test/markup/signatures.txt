@@ -1,0 +1,7 @@
+fun apply<A, B>(f :: (A -> B), xs :: Map<A, List<B>>, shadow value :: A) -> List<B>:
+  f(value)
+end
+
+anonymous = method(self, f :: (Number -> Number), value :: Number):
+  f(self.value + value)
+end

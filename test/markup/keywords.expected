@@ -15,6 +15,6 @@
   
   f() <span class="hljs-keyword">raises-other-than</span> <span class="hljs-string">&quot;wrong err&quot;</span>
   f() <span class="hljs-keyword">does-not-raise</span>
-  f() <span class="hljs-keyword">raises-satisfies</span> <span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(e)</span></span>: <span class="hljs-literal">true</span> <span class="hljs-keyword">end</span>
-  f() <span class="hljs-keyword">raises-violates</span> <span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(e)</span></span>: <span class="hljs-literal">false</span> <span class="hljs-keyword">end</span>
+  f() <span class="hljs-keyword">raises-satisfies</span> <span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(<span class="hljs-variable">e</span>)</span></span>: <span class="hljs-literal">true</span> <span class="hljs-keyword">end</span>
+  f() <span class="hljs-keyword">raises-violates</span> <span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(<span class="hljs-variable">e</span>)</span></span>: <span class="hljs-literal">false</span> <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>

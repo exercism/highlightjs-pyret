@@ -7,7 +7,7 @@ Maintainer: @BNAndras
 Website: https://pyret.org
 */
 
-import { type HLJSApi, type Language } from "highlight.js";
+import { type HLJSApi, type Language, type Mode } from "highlight.js";
 
 export default function (hljs: HLJSApi): Language {
   const IDENT_RE = "[a-zA-Z_][a-zA-Z0-9$_\\-]*";
@@ -62,10 +62,19 @@ export default function (hljs: HLJSApi): Language {
     relevance: 0
   };
 
+  // Delimiters inside a type must not end its surrounding annotation.
+  const TYPE_PARENS: Mode = { begin: /\(/, end: /\)/, relevance: 0 };
+  const TYPE_ARGS: Mode = { begin: /</, end: />/, relevance: 0 };
+  const TYPE_CONTENTS = [TYPE_PARENS, TYPE_ARGS];
+  for (const group of TYPE_CONTENTS) {
+    group.contains = TYPE_CONTENTS;
+  }
+
   const TYPE_ANNOTATION = {
     className: "type",
     begin: /::\s*/,
     end: /(?=[,)\n])/,
+    contains: TYPE_CONTENTS,
     excludeBegin: true,
     relevance: 0
   };
@@ -78,18 +87,28 @@ export default function (hljs: HLJSApi): Language {
     relevance: 0
   };
 
-  const TYPE_PARAM = {
-    className: "type",
-    begin: /</,
-    end: />/,
-    excludeBegin: false,
-    excludeEnd: false,
-    relevance: 0
-  };
-  
+  const TYPE_PARAM = hljs.inherit(TYPE_ARGS, { className: "type" });
+
   const BUILTIN_LISTS = {
     className: "built_in",
     match: /(?<=\[)(list|set|string-dict|mutable-string-dict)(?=:)/
+  };
+
+  const SELF = {
+    className: "variable.language",
+    match: /(?<![a-zA-Z0-9$_-])self(?![a-zA-Z0-9$_-])/,
+    relevance: 0
+  };
+
+  const PARAMS: Mode = {
+    className: "params",
+    begin: /\(/, end: /\)/,
+    relevance: 0,
+    contains: [
+      BLOCK_COMMENT, COMMENT, TYPE_ANNOTATION, SELF,
+      { className: "keyword", match: /(?:shadow|ref)(?![a-zA-Z0-9$_-])/, relevance: 0 },
+      { className: "variable", match: new RegExp(IDENT_RE), relevance: 0 }
+    ]
   };
 
   return {
@@ -120,15 +139,7 @@ export default function (hljs: HLJSApi): Language {
             begin: IDENT_RE
           }),
           TYPE_PARAM,
-          {
-            className: "params",
-            begin: /\(/, end: /\)/,
-            contains: [
-              COMMENT,
-              BLOCK_COMMENT,
-              TYPE_ANNOTATION
-            ]
-          },
+          PARAMS,
           TYPE_RETURN
         ]
       },
@@ -143,6 +154,7 @@ export default function (hljs: HLJSApi): Language {
           TYPE_PARAM
         ]
       },
+      SELF,
       {
         className: "operator",
         match: /=>|->|::|:=|==|<>|>=|<=|[+*\/<>=!%]|(?<=\s)-(?=\s)/

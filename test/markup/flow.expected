@@ -1,6 +1,6 @@
 <span class="hljs-keyword">import</span> lists <span class="hljs-keyword">as</span> L
 
-<span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">foo</span><span class="hljs-params">(n)</span></span>:
+<span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">foo</span><span class="hljs-params">(<span class="hljs-variable">n</span>)</span></span>:
   <span class="hljs-keyword">ask</span>:
     | n <span class="hljs-operator">&lt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>: <span class="hljs-string">&quot;negative&quot;</span>
     | n <span class="hljs-operator">==</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>: <span class="hljs-string">&quot;zero&quot;</span>
