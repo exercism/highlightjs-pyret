@@ -1,0 +1,9 @@
+<span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-title">BinarySearchTree</span></span>:
+  | <span class="hljs-title class_">empty-tree</span>
+  | <span class="hljs-title class_">tree-node</span><span class="hljs-params">(<span class="hljs-variable">value</span> :: <span class="hljs-type">Number</span>, <span class="hljs-variable">left</span> :: <span class="hljs-type">BinarySearchTree</span>, <span class="hljs-variable">right</span> :: <span class="hljs-type">BinarySearchTree</span>)</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-title function_">tree-node</span>(<span class="hljs-number">1</span>, empty-tree, empty-tree)
+<span class="hljs-variable language_">self</span>.left.<span class="hljs-title function_">sorted-data</span>()
+  .<span class="hljs-title function_">append</span>([<span class="hljs-built_in">list</span>: <span class="hljs-variable language_">self</span>.value])
+  .<span class="hljs-title function_">append</span>(<span class="hljs-variable language_">self</span>.right.<span class="hljs-title function_">sorted-data</span>())

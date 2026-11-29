@@ -1,0 +1,14 @@
+cases(Option) string-to-number(input):
+  | none => 0
+  | some(value) => value
+end
+
+cases (List) numbers:
+  | empty => 0
+end
+
+my-cases(Option)
+ask:
+  | is-alpha(elt) then: true
+  | otherwise: false
+end

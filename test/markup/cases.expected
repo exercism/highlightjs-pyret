@@ -1,0 +1,14 @@
+<span class="hljs-keyword">cases</span>(<span class="hljs-type">Option</span>) <span class="hljs-title function_">string-to-number</span>(input):
+  | <span class="hljs-title class_">none</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-number">0</span>
+  | <span class="hljs-title class_">some</span><span class="hljs-params">(<span class="hljs-variable">value</span>)</span> <span class="hljs-operator">=&gt;</span> value
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">cases</span> (<span class="hljs-type">List</span>) numbers:
+  | <span class="hljs-literal">empty</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-title function_">my-cases</span>(Option)
+<span class="hljs-keyword">ask</span>:
+  | <span class="hljs-title function_">is-alpha</span>(elt) <span class="hljs-keyword">then</span>: <span class="hljs-literal">true</span>
+  | <span class="hljs-keyword">otherwise</span>: <span class="hljs-literal">false</span>
+<span class="hljs-keyword">end</span>

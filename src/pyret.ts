@@ -145,6 +145,18 @@ export default function (hljs: HLJSApi): Language {
       NUMBERS,
       BUILTIN_LISTS,
       {
+        begin: /(?<![a-zA-Z0-9$_-])cases(?=\s*\()/,
+        beginScope: "keyword",
+        end: /\)/,
+        relevance: 0,
+        contains: [
+          hljs.inherit(TYPE_PARENS, {
+            className: "type", excludeBegin: true, excludeEnd: true,
+            endsParent: true, contains: TYPE_CONTENTS
+          })
+        ]
+      },
+      {
         className: "keyword",
         match: /(?:is|is-not|raises|satisfies|violates|raises-satisfies|raises-violates|raises-other-than|does-not-raise)%(?=\()/
       },
@@ -173,6 +185,21 @@ export default function (hljs: HLJSApi): Language {
           }),
           TYPE_PARAM
         ]
+      },
+      // Variant names in data declarations and cases branches. Keep this
+      // independent of spelling: constructors are user-defined identifiers.
+      // Exclude ask conditions, whose headers end with then:.
+      {
+        begin: [/\|[ \t]*/, new RegExp(`${IDENT_RE}(?=[ \t]*(?:\\(|with\\b|=>|$))(?![^\\n]*\\bthen[ \t]*:)`)],
+        beginScope: { 2: "title.class" },
+        "on:begin": (match, response) => {
+          if (KEYWORDS.includes(match[2]) || LITERAL_KEYWORDS.includes(match[2])) {
+            response.ignoreMatch();
+          }
+        },
+        end: /(?=\s*(?:with\b|=>|$))/,
+        relevance: 0,
+        contains: [PARAMS]
       },
       SELF,
       CALL,

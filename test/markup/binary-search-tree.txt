@@ -1,0 +1,9 @@
+data BinarySearchTree:
+  | empty-tree
+  | tree-node(value :: Number, left :: BinarySearchTree, right :: BinarySearchTree)
+end
+
+tree-node(1, empty-tree, empty-tree)
+self.left.sorted-data()
+  .append([list: self.value])
+  .append(self.right.sorted-data())

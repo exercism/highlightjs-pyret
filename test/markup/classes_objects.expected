@@ -1,5 +1,5 @@
 <span class="hljs-class"><span class="hljs-keyword">data</span> <span class="hljs-title">Point</span></span>:
-  | <span class="hljs-title function_">point</span>(x <span class="hljs-operator">::</span> Number, y <span class="hljs-operator">::</span> Number) <span class="hljs-keyword">with</span>:
+  | <span class="hljs-title class_">point</span><span class="hljs-params">(<span class="hljs-variable">x</span> :: <span class="hljs-type">Number</span>, <span class="hljs-variable">y</span> :: <span class="hljs-type">Number</span>)</span> <span class="hljs-keyword">with</span>:
     <span class="hljs-function"><span class="hljs-keyword">method</span> <span class="hljs-title">distance</span><span class="hljs-params">(<span class="hljs-variable language_">self</span>, <span class="hljs-variable">other</span> :: <span class="hljs-type">Point</span>)</span> -&gt; <span class="hljs-type">Number</span></span>:
       <span class="hljs-title function_">num-sqrt</span>(<span class="hljs-title function_">num-sqr</span>(<span class="hljs-variable language_">self</span>.x <span class="hljs-operator">-</span> other.x) <span class="hljs-operator">+</span> <span class="hljs-title function_">num-sqr</span>(<span class="hljs-variable language_">self</span>.y <span class="hljs-operator">-</span> other.y))
     <span class="hljs-keyword">end</span>
