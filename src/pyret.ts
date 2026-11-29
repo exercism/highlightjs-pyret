@@ -166,6 +166,15 @@ export default function (hljs: HLJSApi): Language {
         ]
       },
       {
+        match: [/[{,]\s*/, new RegExp(IDENT_RE), /(?=\s*:(?!:))/],
+        scope: { 2: "attr" },
+        relevance: 0,
+        "on:begin": (match, response) => {
+          // Commas also separate reactor options, which remain keywords.
+          if (KEYWORDS.includes(match[2])) response.ignoreMatch();
+        }
+      },
+      {
         begin: /(?<![a-zA-Z0-9$_-])cases(?=\s*\()/,
         beginScope: "keyword",
         end: /\)/,

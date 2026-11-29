@@ -1,0 +1,9 @@
+state = {
+  hand-a: hand-a,
+  active-player: "A",
+  pile: [list: ],
+  cards: 0
+}
+
+next-state = state.{ hand-a: new-hand, cards: state.cards + 1 }
+nested = { outer: { inner: 1 }, value: 2 }

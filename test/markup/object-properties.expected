@@ -1,0 +1,9 @@
+state <span class="hljs-operator">=</span> {
+  <span class="hljs-attr">hand-a</span>: hand-a,
+  <span class="hljs-attr">active-player</span>: <span class="hljs-string">&quot;A&quot;</span>,
+  <span class="hljs-attr">pile</span>: [<span class="hljs-built_in">list</span>: ],
+  <span class="hljs-attr">cards</span>: <span class="hljs-number">0</span>
+}
+
+next-state <span class="hljs-operator">=</span> state.{ <span class="hljs-attr">hand-a</span>: new-hand, <span class="hljs-attr">cards</span>: state.cards <span class="hljs-operator">+</span> <span class="hljs-number">1</span> }
+nested <span class="hljs-operator">=</span> { <span class="hljs-attr">outer</span>: { <span class="hljs-attr">inner</span>: <span class="hljs-number">1</span> }, <span class="hljs-attr">value</span>: <span class="hljs-number">2</span> }

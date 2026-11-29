@@ -11,5 +11,5 @@
 
 my-obj <span class="hljs-operator">=</span> {
   <span class="hljs-function"><span class="hljs-keyword">method</span> <span class="hljs-title">m1</span><span class="hljs-params">(<span class="hljs-variable language_">self</span>)</span></span>: <span class="hljs-variable language_">self</span>.field <span class="hljs-keyword">end</span>,
-  field: <span class="hljs-number">123</span>
+  <span class="hljs-attr">field</span>: <span class="hljs-number">123</span>
 }
