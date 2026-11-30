@@ -1,0 +1,8 @@
+fun make-buffer(capacity :: Number) -> CircularBuffer<Number>:
+  buffer<Number>(capacity, 0, array-of(-1, capacity), 0, 0)
+end
+
+convert<Number, List<Number>>(values)
+values.map<Number>(identity)
+a < b
+b > c

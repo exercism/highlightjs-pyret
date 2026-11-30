@@ -1,5 +1,10 @@
 <span class="hljs-keyword">use</span> <span class="hljs-keyword">context</span> essentials2020
-<span class="hljs-keyword">include</span> string-dict
-<span class="hljs-keyword">import</span> lists <span class="hljs-keyword">as</span> L
+<span class="hljs-keyword">include</span> <span class="hljs-title">string-dict</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title">lists</span> <span class="hljs-keyword">as</span> L
 <span class="hljs-keyword">provide-types</span> <span class="hljs-operator">*</span>
 <span class="hljs-keyword">provide</span>: <span class="hljs-operator">*</span> <span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">include</span> <span class="hljs-title">file</span>(<span class="hljs-string">&quot;helpers.arr&quot;</span>)
+<span class="hljs-keyword">import</span> <span class="hljs-title">file</span>(<span class="hljs-string">&quot;helpers.arr&quot;</span>) <span class="hljs-keyword">as</span> Helpers
+<span class="hljs-keyword">import</span> map, fold <span class="hljs-keyword">from</span> <span class="hljs-title">lists</span>
+<span class="hljs-keyword">include from</span> <span class="hljs-title">L</span>: map, fold <span class="hljs-keyword">end</span>

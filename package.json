@@ -4,7 +4,7 @@
   "main": "src/pyret.js",
   "types": "src/pyret.d.ts",
   "type": "module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "András B Nagy"
   },

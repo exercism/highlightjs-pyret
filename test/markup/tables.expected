@@ -1,4 +1,4 @@
-<span class="hljs-keyword">include</span> tables
+<span class="hljs-keyword">include</span> <span class="hljs-title">tables</span>
 
 my-table <span class="hljs-operator">=</span> <span class="hljs-keyword">table</span>: name <span class="hljs-operator">::</span> String, age <span class="hljs-operator">::</span> Number, active <span class="hljs-operator">::</span> Boolean
   <span class="hljs-keyword">row</span>: <span class="hljs-string">&quot;Alice&quot;</span>, <span class="hljs-number">20</span>, <span class="hljs-literal">true</span>
@@ -10,6 +10,6 @@ loaded <span class="hljs-operator">=</span> <span class="hljs-keyword">load-tabl
   <span class="hljs-keyword">sanitize</span> name: string-toupper
 <span class="hljs-keyword">end</span>
 
-t <span class="hljs-operator">=</span> my-table.build-column(<span class="hljs-string">&quot;score&quot;</span>, <span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(r)</span></span>: r[<span class="hljs-string">&quot;age&quot;</span>] <span class="hljs-operator">*</span> <span class="hljs-number">2</span> <span class="hljs-keyword">end</span>)
-filtered <span class="hljs-operator">=</span> t.filter(<span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(r)</span></span>: r[<span class="hljs-string">&quot;active&quot;</span>] <span class="hljs-operator">==</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">end</span>)
-sorted <span class="hljs-operator">=</span> filtered.order-by(<span class="hljs-string">&quot;age&quot;</span>, <span class="hljs-literal">true</span>)
+t <span class="hljs-operator">=</span> my-table.<span class="hljs-title function_">build-column</span>(<span class="hljs-string">&quot;score&quot;</span>, <span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(<span class="hljs-variable">r</span>)</span></span>: r[<span class="hljs-string">&quot;age&quot;</span>] <span class="hljs-operator">*</span> <span class="hljs-number">2</span> <span class="hljs-keyword">end</span>)
+filtered <span class="hljs-operator">=</span> t.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-keyword">lam</span><span class="hljs-params">(<span class="hljs-variable">r</span>)</span></span>: r[<span class="hljs-string">&quot;active&quot;</span>] <span class="hljs-operator">==</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">end</span>)
+sorted <span class="hljs-operator">=</span> filtered.<span class="hljs-title function_">order-by</span>(<span class="hljs-string">&quot;age&quot;</span>, <span class="hljs-literal">true</span>)

@@ -1,0 +1,11 @@
+self-test <span class="hljs-operator">=</span> myself
+self$copy <span class="hljs-operator">=</span> self_copy
+x-self <span class="hljs-operator">=</span> <span class="hljs-number">1</span>
+<span class="hljs-title function_">fun-helper</span>(<span class="hljs-number">1</span>)
+<span class="hljs-title function_">lam-helper</span>(<span class="hljs-number">1</span>)
+<span class="hljs-title function_">method-helper</span>(<span class="hljs-number">1</span>)
+<span class="hljs-title function_">data-helper</span>(<span class="hljs-number">1</span>)
+f (x)
+<span class="hljs-string">&quot;self tree-node(1) cases(Option) buffer&lt;Number&gt;(1) { field: 1 }&quot;</span>
+<span class="hljs-comment"># self tree-node(1)</span>
+<span class="hljs-comment">#| self tree-node(1) |#</span>

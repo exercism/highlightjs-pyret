@@ -1,0 +1,8 @@
+<span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">make-buffer</span><span class="hljs-params">(<span class="hljs-variable">capacity</span> :: <span class="hljs-type">Number</span>)</span> -&gt; <span class="hljs-type">CircularBuffer&lt;Number&gt;</span></span>:
+  <span class="hljs-title function_">buffer</span><span class="hljs-type">&lt;Number&gt;</span>(capacity, <span class="hljs-number">0</span>, <span class="hljs-title function_">array-of</span>(<span class="hljs-number">-1</span>, capacity), <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-title function_">convert</span><span class="hljs-type">&lt;Number, List&lt;Number&gt;&gt;</span>(values)
+values.<span class="hljs-title function_">map</span><span class="hljs-type">&lt;Number&gt;</span>(identity)
+a <span class="hljs-operator">&lt;</span> b
+b <span class="hljs-operator">&gt;</span> c

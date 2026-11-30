@@ -1,0 +1,7 @@
+<span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">apply</span><span class="hljs-type">&lt;A, B&gt;</span><span class="hljs-params">(<span class="hljs-variable">f</span> :: <span class="hljs-type">(A -&gt; B)</span>, <span class="hljs-variable">xs</span> :: <span class="hljs-type">Map&lt;A, List&lt;B&gt;&gt;</span>, <span class="hljs-keyword">shadow</span> <span class="hljs-variable">value</span> :: <span class="hljs-type">A</span>)</span> -&gt; <span class="hljs-type">List&lt;B&gt;</span></span>:
+  <span class="hljs-title function_">f</span>(value)
+<span class="hljs-keyword">end</span>
+
+anonymous <span class="hljs-operator">=</span> <span class="hljs-function"><span class="hljs-keyword">method</span><span class="hljs-params">(<span class="hljs-variable language_">self</span>, <span class="hljs-variable">f</span> :: <span class="hljs-type">(Number -&gt; Number)</span>, <span class="hljs-variable">value</span> :: <span class="hljs-type">Number</span>)</span></span>:
+  <span class="hljs-title function_">f</span>(<span class="hljs-variable language_">self</span>.value <span class="hljs-operator">+</span> value)
+<span class="hljs-keyword">end</span>
